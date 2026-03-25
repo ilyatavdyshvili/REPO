@@ -9,25 +9,16 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v3
+      - uses: actions/checkout@v3
 
-      - name: Python
-        uses: actions/setup-python@v4
+      - uses: actions/setup-python@v4
         with:
           python-version: 3.10
 
-      - name: Install deps
-        run: |
-          pip install -r requirements.txt
+      - run: pip install -r requirements.txt
 
-      - name: Lint
-        run: |
-          pip install flake8 black
-          flake8 src/
-          black --check src/
+      - run: pip install flake8 black pytest
 
-      - name: Test
-        run: |
-          pip install pytest pillow
-          pytest
+      - run: flake8 src/
+      - run: black --check src/
+      - run: pytest

@@ -4,3 +4,5 @@ pillow
 pytest
 flake8
 black
+python-multipart
+
